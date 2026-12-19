@@ -1,0 +1,34 @@
+name: Extract uploaded website ZIP
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract website archive
+        run: |
+          if [ ! -f ahrefsgroupbuy-new-repo.zip ]; then
+            echo "No website ZIP found; nothing to extract."
+            exit 0
+          fi
+          unzip -o ahrefsgroupbuy-new-repo.zip -d .
+          rm ahrefsgroupbuy-new-repo.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+            exit 0
+          fi
+          git commit -m "Extract uploaded Ahrefs website ZIP [skip ci]"
+          git push
