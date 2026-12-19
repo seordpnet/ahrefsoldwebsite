@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Check, Star, Zap, Activity, ShieldCheck, ArrowRight, Copy, Info, Users, Building2, Briefcase } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CHECKOUT_URLS } from "@/data/homeMarketing";
 import { fadeUpProps, springSoft } from "@/lib/motion";
 
 const plans = [
@@ -319,14 +320,19 @@ export function Pricing() {
                   )}
                 </ul>
                 
-                <button className={cn(
-                  "w-full py-6 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-3 shadow-lg",
-                  plan.recommended 
-                    ? "bg-primary text-primary-foreground hover:bg-accent" 
-                    : "bg-background border border-border hover:bg-border text-text"
-                )}>
+                <a
+                  href={CHECKOUT_URLS[plan.id as keyof typeof CHECKOUT_URLS]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "w-full py-6 text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-3 shadow-lg",
+                    plan.recommended
+                      ? "bg-primary text-primary-foreground hover:bg-accent"
+                      : "bg-background border border-border hover:bg-border text-text"
+                  )}
+                >
                   Get Started <ArrowRight className="w-4 h-4" />
-                </button>
+                </a>
               </motion.div>
             ))}
           </AnimatePresence>
