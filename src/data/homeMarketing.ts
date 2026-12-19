@@ -20,9 +20,9 @@ export const hero = {
 } as const;
 
 export const CHECKOUT_URLS = {
-  lite: "https://members.buyseo.org/cart/index/product/id/62/c/",
-  standard: "https://members.buyseo.org/cart/index/product/id/63/c/",
-  power: "https://members.buyseo.org/cart/index/product/id/64/c/",
+  lite: "https://pay.aherfsgroupbuy.com",
+  standard: "https://pay.aherfsgroupbuy.com",
+  power: "https://pay.aherfsgroupbuy.com",
 } as const;
 
 export type BillingCycle = "monthly" | "annual";
